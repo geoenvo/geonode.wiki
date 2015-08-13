@@ -1,9 +1,9 @@
 ## GeoNode ICRAF Deployment Guide v0.2 12 Aug 2015
 
 ##### GeoNode 2.4 beta on clean Ubuntu 14.04 Server (Trusty Tahr) deployment steps
-##### adapted from http://geonode.readthedocs.org/en/latest/tutorials/admin/install/custom_install.html#custom-install
-##### run commands as user with sudo privilege
-##### assuming server has static IP set to 192.168.1.206, adjust all reference below to server IP accordingly
+##### Adapted from http://geonode.readthedocs.org/en/latest/tutorials/admin/install/custom_install.html#custom-install
+##### Run commands as user with sudo privilege
+##### Assuming server has static IP set to 192.168.1.206, adjust all reference below to server IP accordingly
     sudo nano /etc/network/interfaces
         # The loopback network interface
         auto lo
@@ -21,10 +21,10 @@
         dns-nameservers 8.8.8.8 8.8.4.4
     sudo ifdown eth0 && sudo ifup eth0
     ping 8.8.8.8
-#### on completion geonode will be accessible at http://192.168.1.206
-#### estimated time to deploy (fast internet): 1 hour
+#### On completion geonode will be accessible at http://192.168.1.206
+#### Estimated time to deploy (fast 1 Mbps internet): 1 hour
 
-#### install pgsql 9.2/9.3 first
+#### Install pgsql 9.2/9.3 first
     cd ~
     sudo nano /etc/apt/sources.list.d/pgdg.list
         deb http://apt.postgresql.org/pub/repos/apt/ trusty-pgdg main
@@ -32,17 +32,17 @@
     sudo apt-get update
     sudo apt-get -y install postgresql-9.3 postgresql-contrib-9.3
 
-#### configure postgresql, set postgres user password
+#### Configure postgresql, set postgres user password
     sudo -u postgres psql postgres
         \password postgres
             # enter postgres user password
         \q
 
-#### add geonode user
+#### Add geonode user
     sudo -u postgres createuser -P geonode
         # enter geonode user password
 
-#### allow remote connection to postgres db
+#### Allow remote connection to postgres db
     sudo cp /etc/postgresql/9.3/main/postgresql.conf /etc/postgresql/9.3/main/postgresql.conf.orig
     sudo nano /etc/postgresql/9.3/main/postgresql.conf
         listen_addresses = '*'
@@ -54,7 +54,7 @@
         host    all             all             0.0.0.0/0               md5 # accept connection from any client IP
     sudo service postgresql restart
 
-#### install postgis (manually)
+#### Install postgis (manually)
     sudo apt-get -y install build-essential postgresql-server-dev-9.3 libxml2-dev libproj-dev libjson0-dev xsltproc docbook-xsl docbook-mathml libgdal1-dev
     wget http://download.osgeo.org/geos/geos-3.4.2.tar.bz2
     tar xvfj geos-3.4.2.tar.bz2
@@ -68,7 +68,7 @@
     sudo ldconfig
     sudo make comments-install
 
-#### create and setup geonode postgres databases (geonode + geonode-imports)
+#### Create and setup geonode postgres databases (geonode + geonode-imports)
     sudo -u postgres psql postgres
         CREATE DATABASE geonode;
         GRANT ALL PRIVILEGES ON DATABASE geonode TO geonode;
@@ -82,30 +82,30 @@
         psql -d geonode-imports -c 'GRANT ALL ON spatial_ref_sys TO PUBLIC;'
         exit
 
-#### enable postgis extension
+#### Enable postgis extension
     sudo -u postgres psql geonode
         create extension postgis;
         \q
 
-#### install geonode package requirements
+#### Install geonode package requirements
     sudo apt-get -y install python python-support python-dev python-virtualenv openjdk-6-jre tomcat7 gcc patch zip python-imaging gdal-bin libgeos-dev python-urlgrabber python-pastescript gettext libpq-dev unzip libjpeg-dev libpng-dev python-gdal libproj-dev python-psycopg2 apache2 libapache2-mod-wsgi git-core gettext libxml2-dev libxslt-dev
 
-#### disable default apache2 web page
+#### Disable default apache2 web page
     sudo a2dissite 000-default.conf
     sudo service apache2 reload
 
-#### download geonode source from git repo
+#### Download geonode source from git repo
     cd /var/www
     sudo git clone https://github.com/geoenvo/geonode.git
 
-#### install geonode's python packages
+#### Install geonode's python packages
     cd geonode
     sudo pip --default-timeout=100 install -e .
 
-#### download geoserver binary files
+#### Download geoserver binary files
     sudo paver setup
 
-#### download my_geonode (uses new layer preview)
+#### Download my_geonode (uses new layer preview libary)
     cd /var/www
     sudo git clone https://github.com/geoenvo/my_geonode.git
     cd my_geonode
@@ -266,29 +266,29 @@
     #LAYER_PREVIEW_LIBRARY = 'geoext'
     ################################################################################
 
-#### create and initialize geonode database tables
+#### Create and initialize geonode database tables
     python manage.py syncdb --noinput
 
-#### create geonode superuser account
+#### Create geonode superuser account
     python manage.py createsuperuser
         # enter admin username
         # enter admin password
 
-#### fix geonode site name
+#### Fix geonode site name
     python manage.py fixsitename
 
-#### copy template files to geonode static_root dir
+#### Copy template files to geonode static_root dir
     sudo python manage.py collectstatic
         yes
 
-#### load icraf_dr app preset data
+#### Load icraf_dr app preset data
     python manage.py loaddata icraf_dr/fixtures/icraf_dr.json
 
-#### create file upload and doc preview temporary dir
+#### Create file upload and doc preview temporary dir
     sudo mkdir -p /var/www/geonode/geonode/uploaded/tmpdoc
     sudo chown www-data -R /var/www/geonode/geonode/uploaded
 
-#### create apache website config for geonode from sample
+#### Create apache website config for geonode from sample
     sudo a2enmod wsgi
     sudo a2enmod proxy_http
     sudo cp _configs/apache2/geonode.conf.sample /etc/apache2/sites-available/geonode.conf
@@ -337,17 +337,17 @@
     </VirtualHost>
     ################################################################################
 
-#### enable geonode website
+#### Enable geonode website on apache web server
     sudo a2ensite geonode
-#### set access permission for apache
+#### Set access permission for apache
     sudo chown www-data:www-data /var/www/geonode/geonode/static/
     sudo chown www-data:www-data /var/www/geonode/geonode/uploaded/
     sudo chown www-data:www-data /var/www/geonode/geonode/static_root/
-#### deploy geoserver webapp package to tomcat
+#### Deploy geoserver webapp package to tomcat
     sudo cp /var/www/geonode/downloaded/geoserver.war /var/lib/tomcat7/webapps/
         # wait a moment, until war is extracted
 
-##### configure geonode auth integration for geoserver 
+##### Configure geonode auth integration for geoserver 
     sudo nano /var/lib/tomcat7/webapps/geoserver/WEB-INF/web.xml
         # add before closing </web-app> at end:
         <context-param>
@@ -363,7 +363,7 @@
           <baseUrl>http://192.168.1.206/</baseUrl>
         </org.geonode.security.GeoNodeAuthProviderConfig>
 
-#### create tomcat init script from sample
+#### Create tomcat init script from sample
     sudo cp _configs/tomcat7/setenv.sh.sample /usr/share/tomcat7/bin/setenv.sh
     sudo nano /usr/share/tomcat7/bin/setenv.sh
 
@@ -376,7 +376,7 @@
 
     sudo chmod +x /usr/share/tomcat7/bin/setenv.sh
 
-#### configure geoserver tomcat app
+#### Configure geoserver tomcat app
     sudo nano /etc/tomcat7/server.xml
          <Connector port="8080" protocol="HTTP/1.1"
            connectionTimeout="20000"
@@ -408,7 +408,7 @@
     sudo service tomcat7 restart
 ################################################################################
 
-#### setup unoconv daemon service
+#### Setup unoconv daemon service
     sudo apt-get -y install unoconv
     sudo cp _configs/unoconv/unoconvd.sample /etc/init.d/unoconvd
     sudo nano /etc/init.d/unoconvd
@@ -446,12 +446,12 @@
     # check for unoconv process
     ps aux | grep soffice.bin
 
-#### final steps
-#### open browser and go to geonode home @ http://192.168.1.206 login as admin user
-#### go to geonode geoserver web @ http://192.168.1.206/geoserver
+#### Final steps
+#### Open browser and go to geonode home @ http://192.168.1.206 login as admin user
+#### Go to geonode geoserver web @ http://192.168.1.206/geoserver
     Global: Proxy Base URL: http://192.168.1.206/geoserver/
     JAI: disable tile recycling, enable JPEG Native Acceleration
-#### go to geonode django admin page @ http://192.168.1.206/admin/
+#### Go to geonode django admin page @ http://192.168.1.206/admin/
     # change domain in /admin/sites/site/
         domain name: 192.168.1.206
         display name: GEONODE
