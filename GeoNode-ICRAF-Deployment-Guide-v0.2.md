@@ -1,4 +1,6 @@
-## GeoNode ICRAF Deployment Guide v0.2 12 Aug 2015
+## GeoNode ICRAF Deployment Guide `v0.2`
+
+`last update 12 Aug 2015`
 
 ##### GeoNode 2.4 beta on clean Ubuntu 14.04 Server (Trusty Tahr) deployment steps
 ##### Adapted from http://geonode.readthedocs.org/en/latest/tutorials/admin/install/custom_install.html#custom-install
