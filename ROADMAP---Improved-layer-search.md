@@ -1,3 +1,0 @@
-Improved Layer Search
-
-## Interested

@@ -1,1 +1,0 @@
-# Gnip 36   use virtual services to limit getcapabilities size
