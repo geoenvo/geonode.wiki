@@ -283,6 +283,7 @@
 
 #### Load icraf_dr app preset data
     python manage.py loaddata icraf_dr/fixtures/icraf_dr.json
+    python manage.py loaddata icraf_dr/fixtures/icraf_groups.json
 
 #### Create file upload and doc preview temporary dir
     sudo mkdir -p /var/www/geonode/geonode/uploaded/tmpdoc
