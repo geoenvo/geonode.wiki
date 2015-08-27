@@ -57,12 +57,12 @@
 #### Install postgis (manually)
     sudo apt-get -y install build-essential postgresql-server-dev-9.3 libxml2-dev libproj-dev libjson0-dev xsltproc docbook-xsl docbook-mathml libgdal1-dev
     wget http://download.osgeo.org/geos/geos-3.4.2.tar.bz2
-    tar xvfj geos-3.4.2.tar.bz2
-    cd geos-3.4.2
+    wget http://download.osgeo.org/postgis/source/postgis-2.1.5.tar.gz
+	tar xvfj geos-3.4.2.tar.bz2
+    tar xvzf postgis-2.1.5.tar.gz
+	cd geos-3.4.2
     ./configure && make && sudo make install
     cd ..
-    wget http://download.osgeo.org/postgis/source/postgis-2.1.5.tar.gz
-    tar xvzf postgis-2.1.5.tar.gz
     cd postgis-2.1.5
     ./configure && make && sudo make install
     sudo ldconfig
@@ -128,6 +128,9 @@
     EMAIL_HOST_PASSWORD = 'geonodeemailpassword'
     EMAIL_PORT = 587
     EMAIL_USE_TLS = True
+	DEBUG = TEMPLATE_DEBUG = False
+	DEBUG_STATIC = False
+	RESOURCE_PUBLISHING = True
 
     INSTALLED_APPS = (
         'icraf_dr',
@@ -284,6 +287,7 @@
 #### Load icraf_dr app preset data
     python manage.py loaddata icraf_dr/fixtures/icraf_dr.json
     python manage.py loaddata icraf_dr/fixtures/icraf_groups.json
+    python manage.py loaddata icraf_dr/fixtures/icraf_flatpages.json
 
 #### Create file upload and doc preview temporary dir
     sudo mkdir -p /var/www/geonode/geonode/uploaded/tmpdoc
@@ -456,6 +460,4 @@
     # change domain in /admin/sites/site/
         domain name: 192.168.1.206
         display name: GEONODE
-    # create flat pages in /admin/extended_flatpages/cmsflatpage/
-        # for: /pages/about/ /pages/projects/ /pages/tools/
 #### DONE!!!
