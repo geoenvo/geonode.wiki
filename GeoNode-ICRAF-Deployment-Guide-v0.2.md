@@ -120,6 +120,8 @@
 
     SITENAME = 'GEONODE'
     SITEURL = 'http://192.168.1.206/'
+    TIME_ZONE = 'Asia/Jakarta'
+    LANGUAGE_CODE = 'id'
     REGISTRATION_OPEN = False
     ACCOUNT_ACTIVATION_DAYS = 7
     EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
@@ -128,9 +130,11 @@
     EMAIL_HOST_PASSWORD = 'geonodeemailpassword'
     EMAIL_PORT = 587
     EMAIL_USE_TLS = True
-	DEBUG = TEMPLATE_DEBUG = False
-	DEBUG_STATIC = False
-	RESOURCE_PUBLISHING = True
+    DEBUG = TEMPLATE_DEBUG = False
+    DEBUG_STATIC = False
+    RESOURCE_PUBLISHING = True
+    NOTIFICATION_QUEUE_ALL = False
+    NOTIFICATION_LOCK_LOCATION = '/var/www/geonode'
 
     INSTALLED_APPS = (
         'icraf_dr',
@@ -141,6 +145,7 @@
         'django.contrib.flatpages',
         'ckeditor',
         'extended_flatpages',
+        'notification',
     ) + INSTALLED_APPS
 
     # Django Extended Flatpages settings
@@ -292,6 +297,10 @@
 #### Create file upload and doc preview temporary dir
     sudo mkdir -p /var/www/geonode/geonode/uploaded/tmpdoc
     sudo chown www-data -R /var/www/geonode/geonode/uploaded
+
+#### Allow Apache www-data user to write in /var/www
+    sudo chown root:www-data /var/www
+    sudo chmod g+w /var/www
 
 #### Create apache website config for geonode from sample
     sudo a2enmod wsgi
