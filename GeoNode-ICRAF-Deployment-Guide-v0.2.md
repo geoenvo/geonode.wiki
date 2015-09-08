@@ -1,4 +1,4 @@
-`last update 12 Aug 2015`
+`last update 8 Sep 2015`
 
 ##### GeoNode 2.4 beta on clean Ubuntu 14.04 Server (Trusty Tahr) deployment steps
 ##### Adapted from http://geonode.readthedocs.org/en/latest/tutorials/admin/install/custom_install.html#custom-install
@@ -470,3 +470,16 @@
         domain name: 192.168.1.206
         display name: GEONODE
 #### DONE!!!
+
+#### Optional: install phppgadmin
+    sudo apt-get update
+    sudo apt-get -y install phppgadmin
+    sudo cp /etc/apache2/conf.d/phppgadmin /etc/apache2/conf.d/phppgadmin.orig
+    sudo nano /etc/apache2/conf.d/phppgadmin
+        # uncomment: allow from all
+        order deny,allow
+        deny from all
+        allow from 127.0.0.0/255.0.0.0 ::1/128
+        allow from all
+    sudo ln -s /etc/apache2/conf.d/phppgadmin /etc/apache2/conf-enabled/phppgadmin.conf
+    sudo service apache2 reload
