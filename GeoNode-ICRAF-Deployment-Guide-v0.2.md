@@ -109,7 +109,7 @@
     cd /var/www
     sudo git clone https://github.com/geoenvo/my_geonode.git
     cd my_geonode
-    sudo pip install -e .
+    sudo pip install -r requirements.txt
     # create local_settings.py from sample
     sudo cp my_geonode/local_settings.py.sample my_geonode/local_settings.py
     sudo nano my_geonode/local_settings.py
