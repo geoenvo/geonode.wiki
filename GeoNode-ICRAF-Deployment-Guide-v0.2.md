@@ -88,7 +88,7 @@
         \q
 
 #### Install geonode package requirements
-    sudo apt-get -y install python python-support python-dev python-virtualenv openjdk-6-jre tomcat7 gcc patch zip python-imaging gdal-bin libgeos-dev python-urlgrabber python-pastescript gettext libpq-dev unzip libjpeg-dev libpng-dev python-gdal libproj-dev python-psycopg2 apache2 libapache2-mod-wsgi git-core gettext libxml2-dev libxslt-dev
+    sudo apt-get -y install python python-support python-dev python-virtualenv openjdk-6-jre tomcat7 gcc patch zip python-imaging gdal-bin libgeos-dev python-urlgrabber python-pastescript gettext libpq-dev unzip libjpeg-dev libpng-dev python-gdal libproj-dev python-psycopg2 apache2 libapache2-mod-wsgi git-core gettext libxml2-dev libxslt-dev imagemagick
 
 #### Disable default apache2 web page
     sudo a2dissite 000-default.conf
