@@ -57,12 +57,11 @@
     cd /var/www/my_geonode
     python manage.py updatelayers
     python manage.py updatemaplayerip
+    python manage.py fixsitename
 
 #### open browser and go to GeoNode website @ http://<SERVER ADDRESS>, login as the superuser
     # go to GeoServer web admin @ http://<SERVER ADDRESS>/geoserver
         # adjust Global => Proxy Base URL
-    # go to GeoNode web admin @ http://<SERVER ADDRESS>/admin/
-        # adjust domain in /admin/sites/site/
 
 #### finally reboot the server
     sudo reboot
