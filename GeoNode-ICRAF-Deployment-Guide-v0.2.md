@@ -466,10 +466,6 @@
 #### Go to geonode geoserver web @ http://192.168.1.206/geoserver
     Global: Proxy Base URL: http://192.168.1.206/geoserver/
     JAI: disable tile recycling, enable JPEG Native Acceleration
-#### Go to geonode django admin page @ http://192.168.1.206/admin/
-    # change domain in /admin/sites/site/
-        domain name: 192.168.1.206
-        display name: GEONODE
 #### DONE!!!
 
 #### Optional: install phppgadmin
