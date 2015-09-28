@@ -87,8 +87,20 @@
         create extension postgis;
         \q
 
+#### Add Oracle Java PPA repo
+    sudo add-apt-repository ppa:webupd8team/java
+        [press enter key to confirm]
+    sudo apt-get update
+        
 #### Install geonode package requirements
-    sudo apt-get -y install python python-support python-dev python-virtualenv openjdk-6-jre tomcat7 gcc patch zip python-imaging gdal-bin libgeos-dev python-urlgrabber python-pastescript gettext libpq-dev unzip libjpeg-dev libpng-dev python-gdal libproj-dev python-psycopg2 apache2 libapache2-mod-wsgi git-core gettext libxml2-dev libxslt-dev imagemagick
+    sudo apt-get -y install python python-support python-dev python-virtualenv oracle-java7-installer tomcat7 gcc patch zip python-imaging gdal-bin libgeos-dev python-urlgrabber python-pastescript gettext libpq-dev unzip libjpeg-dev libpng-dev python-gdal libproj-dev python-psycopg2 apache2 libapache2-mod-wsgi git-core gettext libxml2-dev libxslt-dev imagemagick
+
+#### Confirm the Oracle Java license terms
+
+#### Add JAVA_HOME var
+    sudo nano /etc/default/tomcat7
+        JAVA_HOME=/usr/lib/jvm/java-7-oracle
+    sudo service tomcat7 restart
 
 #### Disable default apache2 web page
     sudo a2dissite 000-default.conf
@@ -206,6 +218,7 @@
     }
 
     ALLOWED_HOSTS = ['192.168.1.206']
+    PROXY_ALLOWED_HOSTS = ('demo.geonode.org',)
 
     DATABASES = {
         'default': {
@@ -405,23 +418,6 @@
             port: 80
     sudo service apache2 restart
     sudo service tomcat7 restart
-
-#### FIX GEOSERVER HTTP Status 404 Error #######################################
-    # we need to replace openjre with oracle jre
-    sudo apt-get purge openjdk\*
-        y
-    sudo add-apt-repository ppa:webupd8team/java
-        Enter
-    sudo apt-get update
-    # download oracle jre installer @ 146MB
-    sudo apt-get -y install oracle-java7-installer
-        Accept the license
-    sudo apt-get -y install tomcat7
-    sudo nano /etc/default/tomcat7
-        # add JAVA_HOME var
-        JAVA_HOME=/usr/lib/jvm/java-7-oracle
-    sudo service tomcat7 restart
-################################################################################
 
 #### Setup unoconv daemon service
     sudo apt-get -y install unoconv
