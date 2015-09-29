@@ -1,4 +1,4 @@
-`last update 8 Sep 2015`
+`last update 29 Sep 2015`
 
 ##### GeoNode 2.4 beta on clean Ubuntu 14.04 Server (Trusty Tahr) deployment steps
 ##### Adapted from http://geonode.readthedocs.org/en/latest/tutorials/admin/install/custom_install.html#custom-install
@@ -123,8 +123,8 @@
     cd my_geonode
     sudo pip install -r requirements.txt
     # create local_settings.py from sample
-    sudo cp my_geonode/local_settings.py.sample my_geonode/local_settings.py
-    sudo nano my_geonode/local_settings.py
+    sudo cp my_geonode/local_settings.py.sample /var/www/geonode/geonode/local_settings.py
+    sudo nano /var/www/geonode/geonode/local_settings.py
 
     ################################################################################
     import os

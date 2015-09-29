@@ -1,4 +1,4 @@
-`last update 31 Aug 2015`
+`last update 29 Sep 2015`
 
 #### what to do when GeoNode Server IP/address is changed
 #### need to reconfigure GeoNode settings
@@ -27,8 +27,7 @@
     ping 8.8.8.8
 
 #### edit GeoNode settings
-    cd /var/www/my_geonode
-    sudo nano my_geonode/local_settings.py
+    sudo nano /var/www/geonode/geonode/local_settings.py
         # adjust SITEURL
         # adjust PUBLIC_LOCATION
         # adjust ALLOWED_HOSTS
