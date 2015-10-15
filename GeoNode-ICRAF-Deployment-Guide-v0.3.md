@@ -310,7 +310,7 @@
 
 #### Create file upload and doc preview temporary dir
     sudo mkdir -p /var/www/geonode/geonode/uploaded/tmpdoc
-    sudo chown www-data -R /var/www/geonode/geonode/uploaded
+    sudo chown www-data:www-data -R /var/www/geonode/geonode/uploaded
 
 #### Allow Apache www-data user to write in /var/www
     sudo chown root:www-data /var/www
